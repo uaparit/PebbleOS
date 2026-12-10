@@ -115,3 +115,13 @@ void PBL_WEAK display_orientation_set_left(bool left) {
   s_display_orientation_left = left;
 }
 #endif
+
+static bool s_menu_subtitle_bold = false;
+
+bool PBL_WEAK shell_prefs_get_menu_subtitle_bold(void) {
+  return s_menu_subtitle_bold;
+}
+
+void PBL_WEAK shell_prefs_set_menu_subtitle_bold(bool bold) {
+  s_menu_subtitle_bold = bold;
+}
