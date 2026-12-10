@@ -49,9 +49,9 @@ static unsigned int s_users;
 
 // Speex configuration
 #define SPEEX_SAMPLE_RATE      16000 // 16 kHz wideband
-#define SPEEX_BIT_RATE         9800  // 9.8 kbps
+#define SPEEX_BIT_RATE         12800 // 12.8 kbps
 #define SPEEX_QUALITY          6     // Quality level (0-10)
-#define SPEEX_COMPLEXITY       1     // Complexity (1-10, lower for embedded)
+#define SPEEX_COMPLEXITY       3     // Complexity (1-10, lower for embedded)
 #define SPEEX_BITS_BUFFER_SIZE 320   // Holds an encoded frame
 #define SPEEX_AUDIO_GAIN       3     // Audio gain multiplier (3x)
 
