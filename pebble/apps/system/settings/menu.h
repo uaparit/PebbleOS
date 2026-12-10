@@ -7,6 +7,7 @@
 
 #include <applib/graphics/gtypes.h>
 #include <applib/ui/layer.h>
+#include <applib/ui/menu_layer.h>
 #include <applib/ui/window.h>
 #include <shell/prefs.h>
 
@@ -76,3 +77,8 @@ int16_t settings_menu_get_selected_row(SettingsMenuItem category);
 const SettingsModuleMetadata *settings_menu_get_submodule_info(SettingsMenuItem category);
 const char *settings_menu_get_status_name(SettingsMenuItem category);
 void settings_menu_push(SettingsMenuItem category);
+
+//! Reloads a settings menu after a pref change. The scroll offset is only re-anchored to the
+//! selection when the content height changed, so prefs synced from the phone do not pull a list
+//! scrolled by touch back to its selection.
+void settings_menu_reload_after_pref_change(MenuLayer *menu_layer);

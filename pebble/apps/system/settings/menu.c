@@ -49,3 +49,14 @@ void settings_menu_push(SettingsMenuItem category) {
   Window *window = settings_menu_get_submodule_info(category)->init();
   app_window_stack_push(window, true /* animated */);
 }
+
+void settings_menu_reload_after_pref_change(MenuLayer *menu_layer) {
+  const ScrollLayer *scroll_layer = menu_layer_get_scroll_layer(menu_layer);
+  const int16_t content_height = scroll_layer_get_content_size(scroll_layer).h;
+
+  menu_layer_reload_data(menu_layer);
+  if (scroll_layer_get_content_size(scroll_layer).h != content_height) {
+    menu_layer_set_selected_index(menu_layer, menu_layer_get_selected_index(menu_layer),
+                                  MenuRowAlignCenter, false /* animated */);
+  }
+}
