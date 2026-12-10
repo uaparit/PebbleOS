@@ -57,12 +57,7 @@ typedef struct {
 
 static void prv_pref_change_handler(PebbleEvent *event, void *context) {
   SettingsAppData *data = context;
-  // Reload the menu when any pref changes: cell heights are cached by the menu
-  // layer and can change with the preferred content size. Re-anchor the
-  // selection afterwards so the scroll offset stays within the new geometry.
-  menu_layer_reload_data(&data->menu_layer);
-  menu_layer_set_selected_index(&data->menu_layer, menu_layer_get_selected_index(&data->menu_layer),
-                                MenuRowAlignCenter, false /* animated */);
+  settings_menu_reload_after_pref_change(&data->menu_layer);
 }
 
 static uint16_t prv_get_num_rows_callback(MenuLayer *menu_layer, uint16_t section_index,
