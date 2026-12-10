@@ -42,7 +42,11 @@
 >   primary microphone has become weak
 > - voice is encoded at 12.8 kbps (Speex wideband quality 4) instead of 9.8 kbps, with a higher
 >   encoder complexity. The 9.8 kbps bitrate silently overrode the configured quality, so
->   recordings were actually encoded at quality 3
+>   recordings were actually encoded at quality 3. The encoder gets a 5000 byte scratch stack
+>   instead of upstream's 3000, which is sized for 9.8 kbps and too small for this mode
+> - Settings menus no longer jump back to the selected row when a pref changes while the list is
+>   scrolled by touch. Prefs synced from the phone arrive in bursts, and the Settings menu kept
+>   snapping back to Bluetooth
 >
 > See the commit history for full details.
 
