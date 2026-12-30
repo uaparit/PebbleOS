@@ -13,7 +13,7 @@
 #include <stubs_logging.h>
 
 // The encoder state lives on the kernel heap
-#define SCRATCH_STACK_BYTES 3000
+#define SCRATCH_STACK_BYTES 5000
 
 static int s_kernel_allocations;
 static uint8_t *s_scratch_stack;
